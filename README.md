@@ -35,6 +35,34 @@ OOMKilled because its memory limit is too low. The user would investigate
 the failure and restore a stable, working workload. Validation should focus
 on the outcome, rather than requiring one specific command.
 
+## How BreakLab is different
+
+Tools such as Litmus and Chaos Mesh inject failures to test whether a
+*system* survives them. BreakLab injects failures to train whether the
+*engineer* can diagnose and repair them. The system under test is the
+person, not the cluster.
+
+That difference drives the design:
+
+- **Practice, not chaos.** Drills are repeatable and deterministic: the
+  same drill sets up the same broken state every time, so a skill can be
+  practiced deliberately instead of observed once during a random
+  experiment.
+- **Verified outcomes.** BreakLab checks the state of the cluster to
+  decide whether a drill is complete. It does not grade which commands
+  were run, and it does not rely on self-assessment or a solutions page.
+- **Local and disposable.** Drills run in a local lab cluster that
+  BreakLab creates and cleans up. There is no production blast radius,
+  no cloud account, and no staging environment to borrow.
+- **Familiar tools.** The fix is applied with the same tools used in a
+  real incident, such as `kubectl`. BreakLab sets up the failure and
+  validates the result; the troubleshooting in between is the user's.
+
+Tutorial platforms and exam simulators cover related ground, but they
+typically run in a hosted environment and check answers, not cluster
+state. BreakLab runs entirely on the user's machine and verifies the
+repaired system itself.
+
 ## Initial scope
 
 The first version is planned for local Kubernetes clusters, starting with
@@ -65,34 +93,6 @@ a REST server. A REST API may be considered later if additional clients are
 needed. The proposed implementation uses Go, Cobra, and the Kubernetes Go
 client.
 
-
-## How BreakLab is different
-
-Tools such as Litmus and Chaos Mesh inject failures to test whether a
-*system* survives them. BreakLab injects failures to train whether the
-*engineer* can diagnose and repair them. The system under test is the
-person, not the cluster.
-
-That difference drives the design:
-
-- **Practice, not chaos.** Drills are repeatable and deterministic: the
-  same drill sets up the same broken state every time, so a skill can be
-  practiced deliberately instead of observed once during a random
-  experiment.
-- **Verified outcomes.** BreakLab checks the state of the cluster to
-  decide whether a drill is complete. It does not grade which commands
-  were run, and it does not rely on self-assessment or a solutions page.
-- **Local and disposable.** Drills run in a local lab cluster that
-  BreakLab creates and cleans up. There is no production blast radius,
-  no cloud account, and no staging environment to borrow.
-- **Familiar tools.** The fix is applied with the same tools used in a
-  real incident, such as `kubectl`. BreakLab sets up the failure and
-  validates the result; the troubleshooting in between is the user's.
-
-Tutorial platforms and exam simulators cover related ground, but they
-typically run in a hosted environment and check answers, not cluster
-state. BreakLab runs entirely on the user's machine and verifies the
-repaired system itself.
 
 ## Safety
 
