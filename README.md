@@ -77,6 +77,8 @@ the initial version.
 
 ## High-level design
 
+![BreakLab high-level architecture](./BreakLab%20Architecture.svg)
+
 BreakLab is planned around a CLI and a control plane:
 
 - **CLI:** Lets users create labs, start drills, check results, and clean up.
